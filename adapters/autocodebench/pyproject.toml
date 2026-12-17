@@ -3,9 +3,9 @@ name = "harbor-autocodebench-adapter"
 version = "0.1.0"
 description = "Harbor adapter for AutoCodeBench"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.12"
 dependencies = [
-    "datasets>=2.0.0",
+    "datasets>=5.2.0",
 ]
 
 [project.scripts]
