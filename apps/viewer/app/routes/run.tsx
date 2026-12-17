@@ -1212,7 +1212,7 @@ const deepMerge = (target: any, src: any): any => {
     const v = src[k];
     const isObj = (x: unknown) =>
       x != null && typeof x === "object" && !Array.isArray(x);
-    if (isObj(v) && isObj(target[k])) deepMerge(target[k], v);
+    if (!["__proto__", "constructor", "prototype"].includes(k) && isObj(v) && isObj(target[k])) deepMerge(target[k], v);
     else target[k] = v;
   }
   return target;
