@@ -14,6 +14,7 @@ import asyncio
 import inspect
 import logging
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -126,9 +127,15 @@ def exec_command(req: CommandRequest):
     if req.env:
         env.update(req.env)
 
+    if req.cwd is not None:
+        if not re.match(r'^[a-zA-Z0-9_\-./\\]+$', req.cwd):
+            raise ValueError("Invalid cwd parameter")
+
     cwd = req.cwd if req.cwd else os.environ.get("SINGULARITY_WORKDIR", "/app")
 
     if req.timeout_sec is not None:
+        if not re.match(r'^[a-zA-Z0-9_\-./\\]+$', str(req.timeout_sec)):
+            raise ValueError("Invalid timeout_sec parameter")
         actual_command = f"timeout --signal=TERM {req.timeout_sec} bash -c {_shell_quote(req.command)}"
     else:
         actual_command = req.command
