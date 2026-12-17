@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import signal
 import subprocess
 from contextlib import suppress
@@ -19,6 +20,9 @@ def run_command(
 
     Returns the CompletedProcess on success, or None on timeout.
     """
+    if cwd is not None:
+        if not re.match(r'^[a-zA-Z0-9_\-./\\]+$', cwd):
+            raise ValueError("Invalid cwd parameter")
     run_cwd = str(workspace / cwd) if cwd else str(workspace)
     with subprocess.Popen(
         cmd,
