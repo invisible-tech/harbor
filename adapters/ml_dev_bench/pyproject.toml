@@ -20,3 +20,8 @@ packages = ["src/ml_dev_bench_adapter"]
 
 [tool.uv.sources]
 harbor = { path = "../.." }
+
+[tool.uv]
+override-dependencies = [
+    "websockets>=17.4",
+]
