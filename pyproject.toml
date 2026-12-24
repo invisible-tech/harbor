@@ -46,6 +46,9 @@ build-backend = "uv_build"
 [tool.uv]
 # Includes the emSign CA fix and patched pip in managed Python builds.
 required-version = ">=0.13.5"
+# Security overrides: novita-sandbox/e2b cap wcmatch<11, transformers (capped by
+# tinker-cookbook<0.5.4) caps tokenizers<=0.23.0, realtime/beam-client cap websockets<16.
+override-dependencies = ["wcmatch==13.0.2", "tokenizers==0.23.1", "websockets==17.4"]
 
 [tool.uv.build-backend]
 source-exclude = [".DS_Store"]
