@@ -46,6 +46,11 @@ build-backend = "uv_build"
 [tool.uv]
 # Includes the emSign CA fix and patched pip in managed Python builds.
 required-version = ">=0.13.5"
+override-dependencies = [
+    "wcmatch==13.0.2",
+    "websockets==17.4",
+    "tokenizers==0.23.1",
+]
 
 [tool.uv.build-backend]
 source-exclude = [".DS_Store"]
